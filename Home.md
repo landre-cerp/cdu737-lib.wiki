@@ -1,11 +1,14 @@
 Welcome to the cdu737-lib wiki!
 This wiki explains how to communicate with the cockpitmaster 737 CDU 
 
-# Display 
+All these informations have been found watching at USB packets. No CDU was disassembled nor hurt during the process 🤣 
+
+# Display 💻 
 The display if made of 14 lines of 24 cols. 
 Available characters are limited to a certain "charset", and 8 colors. 
 
-## Colors 
+## Colors
+
 Those are the available colors 
 
 - White = 0 
@@ -17,7 +20,8 @@ Those are the available colors
 - BLUE = 10
 - DARK_GREEN = 11
 
-## Chars 
+## Chars
+
 You cannot display all the chars on the CDU. For example, there no * 
 the code below are for "small" letters, which are still "caps" but smaller. 
 
@@ -42,7 +46,8 @@ You can combine "modifiers" to these char codes to obtain
 Inverted means the char is "black" on "colored background"
 If you want a "Big A inverted" the code is  0x26 
 
-## LEDS 
+## LEDS 💡 
+
 Leds are defined by one byte, each bit representing a LED. 
 ```c#
     // 0 all Off
@@ -59,11 +64,11 @@ So if you want to light EXEC and MSG
 leds = 3 ;  // just binary "or" the constants 
 ```
 
-## Brightness 
+## Brightness 🔆 
 Screen and Keyboard brightness are defined by one byte each
 The value goes from 0 to 0xFF ( dark to full brighness ) 
 
-# Communication with the Device
+# Communication with the Device 🔗 
 
 You have to send 9 hidReport of 64bytes
 the 1st byte of each report is the "packet" number, from 1 to 9
@@ -92,7 +97,7 @@ How do we fill the reports to send correct chars and colors.
  // 0x73 , (seven of the 0x47 second char)(col1=3) 
  // 0x24 ] (2=col2) 4(four of the 47 2nd char)
 ```
-# How to read Key Press
+# How to read Key Press ⌨️ 
 
 You need to read the HID Report, and each 1 / 0 defined a Key pressed or not. 
 
