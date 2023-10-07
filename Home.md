@@ -3,6 +3,7 @@ This wiki explains how to communicate with the [Cockpit Master CS 737X CDU](http
 All these informations have been found watching at USB packets. No CDU was disassembled nor hurt during the process 🤣 
 https://cockpit-master.com/index.php?id=3390
 
+This CDU is only connected with USB cable. 
 
 # Display 💻 
 The display if made of 14 lines of 24 cols. 
@@ -81,6 +82,9 @@ The 9nth hidreport ( 64 bytes ) contains 3 significant bytes . Others are meanin
 - led buffer . This is a byte where bits light led 
 
 When the device stops receiving display reports it goes back to "wait screen" 
+This means that you have to "endless" loop and send things to the device. 
+You cannot send data when only when something changes. 
+If you send too much data , the device seems to "lag" ( not beeing able to process all as fast as you send them ) . 
 
 ## Encode chars to fill the hidreports.
 
