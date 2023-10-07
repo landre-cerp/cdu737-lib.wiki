@@ -92,6 +92,42 @@ How do we fill the reports to send correct chars and colors.
  // 0x73 , (seven of the 0x47 second char)(col1=3) 
  // 0x24 ] (2=col2) 4(four of the 47 2nd char)
 ```
+# How to read Key Press
+
+You need to read the HID Report, and each 1 / 0 defined a Key pressed or not. 
+
+## Keys on the CDU 
+In the HID report, key pressed starts at byte 2. 
+Each bit of each byte describe if the key is pressed or not. 
+
+I did not found the use of the 1st byte of the HID report. 
+
+As you can see, if Byte2 = 0b10000000 it means that RSK1 is pressed ( Right Select Key 1 ) 
+You can also see that some bits are not significat ( 1,0 of bytes 2 and 3 for example ) 
+
+```c#
+ 
+/*
+ * Key mapping 
+ * 
+ Bx means byte X of the HID Input Report  ( 1st byte ?! ) 
+ B2 is the 2nd Bye, mean xxxx[1] => Group 1
+
+    bits  7    6        5    4    3       2    1         0
+    ------------------------------------------------------
+    B2  | RSK1 RSK2     RSK3 RSK4 RSK5    RSK6 *         *  
+    B3  | LSK1 LSK2     LSK3 LSK4 LSK5    LSK6 *         *  
+    B4  | *    INIT_REF RTE  CLB  DES     CRZ  BRT_MINUS BRT_PLUS
+    B5  | *    *        MENU LEGS DEP_ARR HOLD PROG      EXEC
+    B6  | *    N1       FIX  A    B       C    D         E 
+    B7  | *    PREV     NEXT F    G       H    I         J
+    B8  | 1    2        3    K    L       M    N         O
+    B9  | 4    5        6    P    Q       R    S         T
+    B10 | 7    8        9    U    V       W    X         Y
+    B11 | .    0        ±    Z    sp      del  /         clr
+
+*/
+```
 
 
 
