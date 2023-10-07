@@ -8,6 +8,7 @@ This CDU is only connected with USB cable.
 
 # Resources 
 
+* [USB Developers official](https://www.usb.org/developers)
 * [Wireshark Capture USB](https://wiki.wireshark.org/CaptureSetup/USB)
 * USB Complete: The Developer's Guide
 * [HID Explorer](https://nondebug.github.io/webhid-explorer/)
