@@ -24,6 +24,7 @@ This CDU is only connected with USB cable.
 
 This will certainly remain a low level library, with some examples to display things and handle keypress.
 
+***
 # CS 737X CDU
 ## Display 💻 
 The display if made of 14 lines of 24 cols. 
