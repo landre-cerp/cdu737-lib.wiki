@@ -20,11 +20,12 @@ This CDU is only connected with USB cable.
 
 This will certainly remain a low level library, with some examples to display things and handle keypress.
 
-# Display 💻 
+# CS 737X CDU
+## Display 💻 
 The display if made of 14 lines of 24 cols. 
 Available characters are limited to a certain "charset", and 8 colors. 
 
-## Colors
+### Colors
 
 Those are the available colors 
 
@@ -37,7 +38,7 @@ Those are the available colors
 - BLUE = 10
 - DARK_GREEN = 11
 
-## Chars
+### Chars
 
 You cannot display all the chars on the CDU. For example, there no * 
 the code below are for "small" letters, which are still "caps" but smaller. 
@@ -63,7 +64,7 @@ You can combine "modifiers" to these char codes to obtain
 Inverted means the char is "black" on "colored background"
 If you want a "Big A inverted" the code is  0x26 
 
-## LEDS 💡 
+### LEDS 💡 
 
 Leds are defined by one byte, each bit representing a LED. 
 ```c#
@@ -81,11 +82,11 @@ So if you want to light EXEC and MSG
 leds = 3 ;  // just binary "or" the constants 
 ```
 
-## Brightness 🔆 
+### Brightness 🔆 
 Screen and Keyboard brightness are defined by one byte each
 The value goes from 0 to 0xFF ( dark to full brighness ) 
 
-# Communication with the Device 🔗 
+## Communication with the Device 🔗 
 
 You have to send 9 HIDReport of 64bytes
 the 1st byte of each report is the "packet" number, from 1 to 9
@@ -101,7 +102,7 @@ This means that you have to "endless" loop and send things to the device.
 You cannot send data when only when something changes. 
 If you send too much data , the device seems to "lag" ( not beeing able to process all as fast as you send them ) . 
 
-## Encode chars to fill the HIDreports.
+### Encode chars to fill the HIDreports.
 
 CDU is 14x24 336 chars 
 Reports are 8 * 64 512 bytes
@@ -117,11 +118,11 @@ How do we fill the reports to send correct chars and colors.
  // 0x73 , (seven of the 0x47 second char)(col1=3) 
  // 0x24 ] (2=col2) 4(four of the 47 2nd char)
 ```
-## How to read Key Press ⌨️ 
+### How to read Key Press ⌨️ 
 
 You need to read the HID Report, and each 1 / 0 defined a Key pressed or not. 
 
-## Keys on the CDU 
+### Keys on the CDU 
 In the HID report, key pressed starts at byte 2. 
 Each bit of each byte describe if the key is pressed or not. 
 
