@@ -88,6 +88,28 @@ The value goes from 0 to 0xFF ( dark to full brighness )
 
 ## Communication with the Device 🔗 
 
+This is what HID Explorer shows
+`productName: Cockpit Simulator CDU
+vendorId:    0x0483 (1155) STMicroelectronics
+productId:   0x5B36 (23350)
+opened:      true
+collections[0]
+  Usage: 0002:0001 (Simulation Controls > Flight Simulation Device)
+  Input reports: 0x00
+  Output reports: 0x00
+Input report 0x00
+  64 values * 8 bits (bits 0 to 511)
+    Data,Var,Abs
+    Usage: 0002:0000 (Simulation Controls usage 0x0000)
+    Logical bounds: 0 to 0
+    Physical bounds: 0 to 255
+Output report 0x00
+  64 values * 8 bits (bits 0 to 511)
+    Data,Var,Abs
+    Usage: 0002:0000 (Simulation Controls usage 0x0000)
+    Logical bounds: 0 to 0
+    Physical bounds: 0 to 255`
+
 You have to send 9 HIDReport of 64bytes
 the 1st byte of each report is the "packet" number, from 1 to 9
 
