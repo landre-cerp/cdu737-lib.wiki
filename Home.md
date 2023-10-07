@@ -102,7 +102,7 @@ How do we fill the reports to send correct chars and colors.
  // 0x73 , (seven of the 0x47 second char)(col1=3) 
  // 0x24 ] (2=col2) 4(four of the 47 2nd char)
 ```
-# How to read Key Press ⌨️ 
+## How to read Key Press ⌨️ 
 
 You need to read the HID Report, and each 1 / 0 defined a Key pressed or not. 
 
