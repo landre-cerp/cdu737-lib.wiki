@@ -1,7 +1,8 @@
 Welcome to the cdu737-lib wiki!
-This wiki explains how to communicate with the cockpitmaster 737 CDU 
-
+This wiki explains how to communicate with the [Cockpit Master CS 737X CDU](https://cockpit-master.com/index.php?id=3390)
 All these informations have been found watching at USB packets. No CDU was disassembled nor hurt during the process 🤣 
+https://cockpit-master.com/index.php?id=3390
+
 
 # Display 💻 
 The display if made of 14 lines of 24 cols. 
