@@ -13,6 +13,7 @@ This CDU is only connected with USB cable.
 * https://www.usbmadesimple.co.uk/index.html
 * https://lukeisadog.wordpress.com/2014/04/19/reverse-engineering-a-client-usb-driver-with-nodejs/
 * https://www.beyondlogic.org/usbnutshell/usb3.shtml#USBFunctions
+* https://developer.chrome.com/articles/hid/#use
 
 # Goal of this Library 
 
