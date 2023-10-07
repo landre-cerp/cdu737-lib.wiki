@@ -1,6 +1,7 @@
 Welcome to the cdu737-lib wiki!
 This wiki explains how to communicate with the [Cockpit Master CS 737X CDU](https://cockpit-master.com/index.php?id=3390)
-All these informations have been found watching at USB packets. No CDU was disassembled nor hurt during the process 🤣 
+
+All these informations have been found watching at USB packets ([Wireshark capture USB](https://wiki.wireshark.org/CaptureSetup/USB)). No CDU was disassembled nor hurt during the process 🤣 
 https://cockpit-master.com/index.php?id=3390
 
 This CDU is only connected with USB cable. 
