@@ -6,6 +6,14 @@ https://cockpit-master.com/index.php?id=3390
 
 This CDU is only connected with USB cable. 
 
+# Resources 
+
+* USB Complete: The Developer's Guide
+* [Hid Explorer](https://nondebug.github.io/webhid-explorer/)
+* https://www.usbmadesimple.co.uk/index.html
+* https://lukeisadog.wordpress.com/2014/04/19/reverse-engineering-a-client-usb-driver-with-nodejs/
+* https://www.beyondlogic.org/usbnutshell/usb3.shtml#USBFunctions
+
 # Goal of this Library 
 
 This will certainly remain a low level library, with some examples to display things and handle keypress.
