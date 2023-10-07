@@ -72,10 +72,10 @@ The value goes from 0 to 0xFF ( dark to full brighness )
 
 # Communication with the Device 🔗 
 
-You have to send 9 hidReport of 64bytes
+You have to send 9 HIDReport of 64bytes
 the 1st byte of each report is the "packet" number, from 1 to 9
 
-The 9nth hidreport ( 64 bytes ) contains 3 significant bytes . Others are meaningless
+The 9nth HIDreport ( 64 bytes ) contains 3 significant bytes . Others are meaningless
 
 - screen brightness  ( 0 to 0xff ) 
 - keyboard brightness 
@@ -86,7 +86,7 @@ This means that you have to "endless" loop and send things to the device.
 You cannot send data when only when something changes. 
 If you send too much data , the device seems to "lag" ( not beeing able to process all as fast as you send them ) . 
 
-## Encode chars to fill the hidreports.
+## Encode chars to fill the HIDreports.
 
 CDU is 14x24 336 chars 
 Reports are 8 * 64 512 bytes
