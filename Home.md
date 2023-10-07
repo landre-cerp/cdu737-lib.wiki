@@ -1,0 +1,99 @@
+Welcome to the cdu737-lib wiki!
+This wiki explains how to communicate with the cockpitmaster 737 CDU 
+
+# Display 
+The display if made of 14 lines of 24 cols. 
+Available characters are limited to a certain "charset", and 8 colors. 
+
+## Colors 
+Those are the available colors 
+
+- White = 0 
+- CYAN = 1
+- GREEN = 2
+- PURPLE = 3
+- YELLOW = 4
+- RED = 9 
+- BLUE = 10
+- DARK_GREEN = 11
+
+## Chars 
+You cannot display all the chars on the CDU. For example, there no * 
+the code below are for "small" letters, which are still "caps" but smaller. 
+
+```c#
+  Space=0,  Lower = 0x01,  Greater = 0x02, Percent = 0x03, OpenParent = 0x04, CloseParent = 0x05, Dot = 0x06,
+  Dash = 0x07, Slash = 0x08, Plus= 0x09, Colon = 0x0a, Semicolon = 0x0b, EmptySquare = 0x0c, UpArrow = 0x0d,
+  DownArrow = 0xe, LeftArrow = 0x0f, RightArrow = 0x10, Degree =0x11, DegCelsius =0x12, DegFarenheit = 0x13,
+  Check = 0x14, NeedInvertedBig01 = 0x15, NeedInvertedBig02 = 0x16,  NeedInvertedBig03 = 0x17, NeedInvertedBig04 = 0x18,
+  NeedInvertedBig05 = 0x19, NeedInvertedBig06 = 0x1a, NeedInvertedBig07 = 0x1b,  Zero = 0x1c, One = 0x1d, Two = 0x1e,
+  Three = 0x1f, Four =0x20, Five = 0x21, Six =0x22, Seven= 0x23, Eight = 0x24, Nine = 0x25, 
+  A = 0x26, B =0x27, C =0x28, D = 0x29, E =0x2a, F =0x2b, G = 0x2c, H =0x2d, I =0x2e, J =0x2f, K =0x30,
+  L = 0x31, M = 0x32, N= 0x33, O = 0x34, P = 0x35, Q = 0x36, R = 0x37, S = 0x38, T = 0x39, U = 0x3a,
+  V = 0x3b, W = 0x3c, X = 0x3d, Y = 0x3e, Z = 0x3f,
+```
+You can combine "modifiers" to these char codes to obtain
+
+```c#
+- Big =  1<<6 // 64
+- Inverted = 1 << 7 // 128 
+```
+
+Inverted means the char is "black" on "colored background"
+If you want a "Big A inverted" the code is  0x26 
+
+## LEDS 
+Leds are defined by one byte, each bit representing a LED. 
+```c#
+    // 0 all Off
+    // 
+    EXEC = 0b0000001, // EXEC on 1
+    MSG  = 0b0000010, // MSG 2
+    OFST = 0b0000100, // OFST 4
+    FAIL = 0b0001000, // FAIL 8
+    CALL = 0b0010000, // CALL 16
+```
+So if you want to light EXEC and MSG   
+
+```c#
+leds = 3 ;  // just binary "or" the constants 
+```
+
+## Brightness 
+Screen and Keyboard brightness are defined by one byte each
+The value goes from 0 to 0xFF ( dark to full brighness ) 
+
+# Communication with the Device
+
+You have to send 9 hidReport of 64bytes
+the 1st byte of each report is the "packet" number, from 1 to 9
+
+The 9nth hidreport ( 64 bytes ) contains 3 significant bytes . Others are meaningless
+
+- screen brightness  ( 0 to 0xff ) 
+- keyboard brightness 
+- led buffer . This is a byte where bits light led 
+
+When the device stops receiving display reports it goes back to "wait screen" 
+
+## Encode chars to fill the hidreports.
+
+CDU is 14x24 336 chars 
+Reports are 8 * 64 512 bytes
+How do we fill the reports to send correct chars and colors. 
+
+2 chars are encoded and sent together in 3 bytes. 
+
+```c#
+ // Simply put two consecutive chars are encoded that way.
+ // Assume they both are 0x47 0x47  (which is a dash '-')
+ // red is 0x03 green is 0x02
+ //  => [ 0x47 , 
+ // 0x73 , (seven of the 0x47 second char)(col1=3) 
+ // 0x24 ] (2=col2) 4(four of the 47 2nd char)
+```
+
+
+
+
+
