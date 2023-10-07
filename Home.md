@@ -5,6 +5,10 @@ https://cockpit-master.com/index.php?id=3390
 
 This CDU is only connected with USB cable. 
 
+# Goal of this Library 
+
+This will certainly remain a low level library, with some examples to display things and handle keypress.
+
 # Display 💻 
 The display if made of 14 lines of 24 cols. 
 Available characters are limited to a certain "charset", and 8 colors. 
@@ -139,7 +143,7 @@ You can also see that some bits are not significat ( 1,0 of bytes 2 and 3 for ex
 */
 ```
 
+# Other Projects
 
-
-
-
+This knowledge was used in my addition of CDU 737 support for the A10C and other Aircrafts of DCS, in [DCSFlightPanel](https://github.com/DCS-Skunkworks/DCSFlightpanels)
+If you read the C# you can find implementation of these concepts and a small "abstraction" of CDU lines, color management, and displayed chars.
