@@ -1,5 +1,7 @@
 Follow this guide to attach your CDU to WSL2
 
+⚠️ When attached to WSL2, you don't see the device in HID Explorer.
+
 https://devblogs.microsoft.com/commandline/connecting-usb-devices-to-wsl/
 
 You can then develop and test features directly from your linux wsl2 :) 
