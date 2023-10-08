@@ -185,6 +185,9 @@ You can also see that some bits are not significat ( 1,0 of bytes 2 and 3 for ex
 */
 ```
 
+<img width="109" alt="image" src="https://github.com/landre-cerp/cdu737-lib/assets/49897630/7b88bae5-525c-48c5-b812-f33aaaa581b6">
+
+
 # Other Projects
 
 This knowledge was used in my addition of CDU 737 support for the A10C and other Aircrafts of DCS, in [DCSFlightPanel](https://github.com/DCS-Skunkworks/DCSFlightpanels)
