@@ -118,20 +118,30 @@ Output report 0x00
     Logical bounds: 0 to 0
     Physical bounds: 0 to 255`
 ```
+Complete information is made of 9 HIDReport of 64bytes. ( when you send hidReports, they are unNumbered. I first made a confusion between the hidReport number and the 1st byte of each hidReports which represent 1/8th of what's needed for the screen )
 
-You have to send 9 HIDReport of 64bytes
-the 1st byte of each report is the "packet" number, from 1 to 9
+The 1st byte of each report is the "packet" number, from 1 to 9
+The 63 next bytes represent information to display. ( 3 bytes for 2 chars and their color ). In each report you'll display 42 chars ( 63/3 * 2 )
+If you send a hidReport with 1 as first byte , it'll fill the 1st line of the CDU and part of the 2nd line ( 42 - 24 = 18 chars )
+The next report will start at char 19 of line 2 , etc.. 
+
+Previously i thought you had to send the 8 64 buffers to display something but's it's wrong. You can send only 1 valid 64 bytes report with 1st byte between 1 and 8 to display something. 
+If no report respecting this rule is received within a certain time , the display "times out" and fall back to the default cockpit master "wait screen" 
 
 The 9nth HIDreport ( 64 bytes ) contains 3 significant bytes . Others are meaningless
+You can send this report "alone" ( no need to send display one ) to update leds or brightness values when needed. 
 
 - screen brightness  ( 0 to 0xff ) 
 - keyboard brightness 
 - led buffer . This is a byte where bits light led 
 
-When the device stops receiving display reports it goes back to "wait screen" 
+As said before, When the device stops receiving display reports ( 1st byte between 1 and 8) it goes back to "wait screen" 
 This means that you have to "endless" loop and send things to the device. 
+
 You cannot send data when only when something changes. 
 If you send too much data , the device seems to "lag" ( not beeing able to process all as fast as you send them ) . 
+
+I tried a finer update method only sending reports for updated lines, but it was not really a big improvement.
 
 ### Encode chars to fill the HIDreports.
 
