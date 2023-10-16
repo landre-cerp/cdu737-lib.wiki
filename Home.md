@@ -32,6 +32,13 @@ This will certainly remain a low level library, with some examples to display th
 The display if made of 14 lines of 24 cols. 
 Available characters are limited to a certain "charset", and 8 colors. 
 
+### VID & PID 
+VID = 0x0483
+PID = 0x5B36 by defaut ( pilot mode ) 
+PID = 0x5B35 when in captain mode ( Menu + 8 ) 
+
+The actual library does not work when in captain mode. 
+
 ### Colors
 
 Those are the available colors 
