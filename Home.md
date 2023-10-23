@@ -83,6 +83,7 @@ You can combine "modifiers" to these char codes to obtain
 Inverted means the char is "black" on "colored background"
 If you want a "Big A inverted" the code is  0x26 ( A small caps ) | (1<<6) | (1<<7)
 
+```
  0x      2    6
   A  : 0010 0110
 | Big: 0100 0000 
@@ -90,6 +91,7 @@ If you want a "Big A inverted" the code is  0x26 ( A small caps ) | (1<<6) | (1<
 ----------------
        1110 0110
  0x      E   6
+```
 
 ### LEDS 💡 
 
