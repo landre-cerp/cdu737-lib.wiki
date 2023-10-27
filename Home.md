@@ -2,7 +2,7 @@ Welcome to the cdu737-lib wiki!
 
 **NOTE THAT IT IS IN EARLY DEVELOPMENT STAGE AND SUBJECT TO BREAKING CHANGES**
 
-This wiki explains how to communicate with the [Cockpit Master CS 737X CDU](https://www.cockpit-simulator.com/shop/cs-737x-cdu/)
+This wiki explains how to communicate with the [Cockpit Master CS 737X CDU](https://www.cockpit-simulator.com/cs-737x-cdu/)
 
 All these informations have been found watching at USB packets ([Wireshark capture USB](https://wiki.wireshark.org/CaptureSetup/USB)). No CDU was disassembled nor hurt during the process 🤣 
 https://cockpit-master.com/index.php?id=3390
