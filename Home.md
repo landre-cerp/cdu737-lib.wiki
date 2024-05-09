@@ -59,8 +59,8 @@ Those are the available colors
 
 ### Chars
 
-You cannot display all the chars on the CDU. For example, there no * 
-the code below are for "small" letters, which are still "caps" but smaller. 
+You cannot display all the chars on the CDU. For example, there isno *.
+The codes below are for "small" letters, which are still "caps" but smaller. 
 
 ```c#
   Space=0,  Lower = 0x01,  Greater = 0x02, Percent = 0x03, OpenParent = 0x04, CloseParent = 0x05, Dot = 0x06,
