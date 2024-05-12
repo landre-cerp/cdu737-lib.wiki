@@ -9,7 +9,7 @@ https://cockpit-master.com/index.php?id=3390
 
 This CDU is only connected with USB cable. 
 
-All this was tested on firmware 1.5.4 
+All this was tested on firmware 1.5.4  , 1.5.5
 
 ***
 
