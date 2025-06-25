@@ -22,7 +22,6 @@ All this was tested on firmware 1.5.4  , 1.5.5
 * [USBPcap](https://desowin.org/usbpcap/)
 * USB Complete: The Developer's Guide
 * [HID Explorer](https://nondebug.github.io/webhid-explorer/)
-* [USB Made simple](https://www.usbmadesimple.co.uk/index.html)
 * [Reverse engineering a client USBdriver](https://lukeisadog.wordpress.com/2014/04/19/reverse-engineering-a-client-usb-driver-with-nodejs/)
 * https://www.beyondlogic.org/usbnutshell/usb3.shtml#USBFunctions
 * https://developer.chrome.com/articles/hid/#use
